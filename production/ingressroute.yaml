@@ -68,7 +68,7 @@ spec:
       port: 443
 
   - kind: Rule
-    match: Host(`americanarchive.org`)
+    match: Host(`americanarchive.org`) && !PathPrefix(`/api`)
     priority: 1
     middlewares:
     - name: aapb-cache
