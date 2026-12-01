@@ -24,7 +24,7 @@ spec:
   - name: turnstile
   routes:
   - kind: Rule
-    match: Host(`americanarchive.org`) && (ClientIP(`198.147.175.0/24`) || ClientIP(`204.152.12.0/23`) || ClientIP(`74.104.110.159`))
+    match: Host(`americanarchive.org`) && (ClientIP(`198.147.175.0/24`) || ClientIP(`204.152.12.0/23`) || ClientIP(`74.104.110.159`) || ClientIP(`146.115.70.77`))
     priority: 100
     middlewares:
     - name: aapb-cache
