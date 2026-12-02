@@ -51,6 +51,27 @@ app-template:
       rollingUpdate:
         unavailable: 0
         surge: 5
+    json-connector:
+      containers:
+        main: 
+          image:
+            repository: docker.elastic.co/integrations/elastic-connectors:9.5.4
+      defaultContainerOptionsStrategy: merge
+      defaultContainerOptions:
+        image:
+          pullPolicy: Always
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+      replicas: null
+      strategy: RollingUpdate
+      rollingUpdate:
+        unavailable: 0
+        surge: 5
   configMaps:
     frontend:
       data:
@@ -82,6 +103,18 @@ app-template:
       - secretName: '{{ template "aapb.name" . }}-tls'
         hosts:
         - '{{ template "aapb.url" . }}'
+  persistence:
+    dream-json-connector-secrets:
+      type: secret
+      name: dream-json-connector-secrets 
+      defaultMode: 0400
+      advancedMounts:
+        json-connector:
+          main:
+            - path: /config/config.yml
+              subPath: config.yml    
+              readOnly: true
+
 
 # Override the name generator for object in the release. default {{ .Release.Name }}
 nameOverride: null
