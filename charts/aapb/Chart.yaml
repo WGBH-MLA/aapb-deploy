@@ -1,7 +1,7 @@
 apiVersion: v2
 name: aapb
 description: American Archive of Public Broadcasting Helm Chart
-version: 0.1.3
+version: 0.1.4
 dependencies:
 - name: app-template
   version: 4.6.2
@@ -9,13 +9,13 @@ dependencies:
 home: https://wgbh-mla.github.io/aapb-deploy/
 icon: https://wgbh-mla.github.io/aapb-deploy/latest/assets/aapb-logo.png
 keywords:
-  - remix
-  - archive
+- remix
+- archive
 maintainers:
-  - name: Harpo
-    email: ryan_harbert@wgbh.org
+- name: Harpo
+  email: ryan_harbert@wgbh.org
 sources:
-  - https://github.com/WGBH-MLA/aapb-deploy
+- https://github.com/WGBH-MLA/aapb-deploy
 
 annotations:
   artifacthub.io/changes: |
