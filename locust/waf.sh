@@ -1,7 +1,9 @@
 #!/bin/bash
+# WAF testing script for AAPB
+
 HOST=$1
 
-if [[ -z "$HOST" ]]; then
+if [[ -z "$HOST" || $2 ]]; then
   echo "Usage: $0 <host>"
   exit 1
 fi
