@@ -8,9 +8,8 @@ metadata:
 spec:
   project: aapb
   source:
-    repoURL: https://wgbh-mla.github.io/aapb-deploy
-    chart: aapb
-    targetRevision: 0.1.2
+    repoURL: https://github.com/WGBH-MLA/aapb-deploy
+    path: charts/aapb
     helm:
       valuesObject:
         elasticsearch:
