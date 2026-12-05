@@ -27,6 +27,7 @@ spec:
     match: Host(`americanarchive.org`) && (ClientIP(`198.147.175.0/24`) || ClientIP(`204.152.12.0/23`) || ClientIP(`74.104.110.159`) || ClientIP(`146.115.70.77`))
     priority: 100
     middlewares:
+    # - name: traefik-aapb-waf@kubernetescrd
     - name: aapb-cache
     - name: private-ratelimit
     services:
@@ -38,6 +39,7 @@ spec:
     match: Host(`americanarchive.org`) && PathPrefix(`/catalog`)
     priority: 10
     middlewares:
+    - name: traefik-aapb-waf@kubernetescrd
     - name: rate-limited-page
     - name: human-id
     - name: human-id-ratelimit-5s
@@ -61,6 +63,7 @@ spec:
     match: Host(`americanarchive.org`) && (Path(`/turnstile_challenge`) || Path(`/turnstile_verify`))
     priority: 5
     middlewares:
+    - name: traefik-aapb-waf@kubernetescrd
     - name: public-ratelimit
     services:
     - kind: Service
@@ -71,6 +74,7 @@ spec:
     match: Host(`americanarchive.org`) && !PathPrefix(`/api`)
     priority: 1
     middlewares:
+    - name: traefik-aapb-waf@kubernetescrd
     - name: aapb-cache
     - name: public-ratelimit
     services:

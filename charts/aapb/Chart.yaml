@@ -16,11 +16,3 @@ maintainers:
   email: ryan_harbert@wgbh.org
 sources:
 - https://github.com/WGBH-MLA/aapb-deploy
-
-annotations:
-  artifacthub.io/changes: |
-    - kind: changed
-      description: Bump app-template dependency to v4.6.2
-      links:
-      - name: GitHub Release
-        url: https://github.com/WGBH-MLA/aapb-deploy/releases/tag/aapb-0.1.3
