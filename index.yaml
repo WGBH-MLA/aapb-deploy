@@ -1,6 +1,28 @@
 apiVersion: v1
 entries:
   aapb:
+  - apiVersion: v2
+    created: "2026-12-05T00:35:52.66878226Z"
+    dependencies:
+    - name: app-template
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 4.6.2
+    description: American Archive of Public Broadcasting Helm Chart
+    digest: 33b178af86389c508993935f340f647f639cf9e4f2cffc1011b57b178fb7ac82
+    home: https://wgbh-mla.github.io/aapb-deploy/
+    icon: https://wgbh-mla.github.io/aapb-deploy/latest/assets/aapb-logo.png
+    keywords:
+    - remix
+    - archive
+    maintainers:
+    - email: ryan_harbert@wgbh.org
+      name: Harpo
+    name: aapb
+    sources:
+    - https://github.com/WGBH-MLA/aapb-deploy
+    urls:
+    - https://github.com/WGBH-MLA/aapb-deploy/releases/download/aapb-0.1.4/aapb-0.1.4.tgz
+    version: 0.1.4
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
@@ -233,4 +255,4 @@ entries:
     urls:
     - https://github.com/WGBH-MLA/aapb-deploy/releases/download/aapb-0.0.1/aapb-0.0.1.tgz
     version: 0.0.1
-generated: "2026-02-02T23:07:32.384349085Z"
+generated: "2026-12-05T00:35:52.668816591Z"
