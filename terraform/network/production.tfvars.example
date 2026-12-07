@@ -1,0 +1,31 @@
+# Uses the default workspace. The state is in s3://aapb-terraform-state/network/terraform.tfstate.
+# tofu init
+# tofu plan -var-file=production.tfvars
+
+environment = "production"
+
+aapb_vpc_id        = "vpc-0a4a111eafd470e2f" # AAPB, 10.0.0.0/16
+clams_vpc_id       = "vpc-0a9140cb092cbac40" # gbh-archives-vpc, 10.0.0.0/16 (overlaps, so no peering)
+origin_instance_id = "i-08aa24c93d9a99334"   # aapb-production
+public_origin_ip   = "107.22.193.22"
+
+# Private NLB subnets in the AAPB VPC. 10.0.0-2.0/24 and 10.10.0.0/16 are taken.
+# CLAMS nodes are in us-east-1b; the origin is in us-east-1c.
+nlb_subnets = {
+  "us-east-1b" = "10.0.3.0/24"
+  "us-east-1c" = "10.0.4.0/24"
+}
+
+# CLAMS node subnet (us-east-1b). Pods use node-subnet IPs (no custom networking).
+clams_endpoint_subnet_ids = ["subnet-0f25c4e4b309c8622"]
+clams_client_cidrs        = ["10.0.32.0/24"]
+
+# Keep what the origin needs today besides 80/443 (confirm owners first):
+# extra_origin_ingress = [
+#   { port = 8983, cidr = "65.183.132.42/32", description = "Solr" },
+#   { port = 8983, cidr = "209.6.125.119/32", description = "Solr" },
+# ]
+
+# Cutover switch. Apply with false first, test from a pod, then flip to true.
+# Flip back to false to roll back.
+use_private_link = false
