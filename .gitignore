@@ -4,3 +4,9 @@ site/
 
 charts/**/charts/
 *.tgz
+
+# OpenTofu (commit .terraform.lock.hcl, not state or real tfvars)
+terraform/**/.terraform/
+terraform/**/*.tfstate*
+terraform/**/*.tfvars
+terraform/**/tfplan
