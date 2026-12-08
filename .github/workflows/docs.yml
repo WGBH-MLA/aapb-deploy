@@ -15,15 +15,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v5
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: 3.x
-      - run: pip install zensical
-      - run: zensical build --clean
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-      - uses: actions/deploy-pages@v4
-        id: deployment
+    - uses: actions/configure-pages@v5
+    - uses: actions/checkout@v5
+      with:
+        sparse-checkout: |
+          docs
+    - uses: actions/setup-python@v5
+      with:
+        python-version: 3.x
+    - run: pip install zensical
+    - run: zensical build --clean
+      working-directory: docs
+    - uses: actions/upload-pages-artifact@v4
+      with:
+        path: docs/site
+    - uses: actions/deploy-pages@v4
+      id: deployment
