@@ -23,6 +23,8 @@ The following diagram illustrates the GitOps architecture of the [aapb-deploy re
 
 Production traffic for `americanarchive.org` enters through a Traefik `IngressRoute` ([production/ingressroute.yaml](https://github.com/WGBH-MLA/aapb-deploy/blob/main/production/ingressroute.yaml)). The router with the highest `priority` that matches a request wins, and each router runs its own middleware chain before forwarding to the `aapb` Service, an `ExternalName` for `aapb-prod.wgbh-mla.org:443`.
 
+Inside the CLAMS VPC that name is answered by a Route53 private hosted zone and resolves to an AWS PrivateLink endpoint, which reaches an internal NLB in the AAPB VPC and then the Rails/Apache origin (TLS passes through, so the origin certificate is still what Traefik validates). The two VPCs share the `10.0.0.0/16` range, which is why this uses PrivateLink instead of peering. See [PRIVATE-NETWORK.md](https://github.com/WGBH-MLA/aapb-deploy/blob/main/PRIVATE-NETWORK.md) and `terraform/network/`.
+
 ### Route selection
 
 ```mermaid

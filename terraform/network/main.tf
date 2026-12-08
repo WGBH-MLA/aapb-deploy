@@ -211,6 +211,35 @@ resource "aws_route53_record" "origin" {
 }
 
 # ---------------------------------------------------------------------------
+# Admin access without inbound SSH: SSM Session Manager and Run Command.
+# The role is created here. Attaching it to the instance is a one-off CLI call
+# (see the output), because the instance itself is not managed by this module.
+# ---------------------------------------------------------------------------
+
+resource "aws_iam_role" "ssm" {
+  name = "${local.name}-ssm"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "ec2.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "ssm" {
+  role       = aws_iam_role.ssm.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+resource "aws_iam_instance_profile" "ssm" {
+  name = "${local.name}-ssm"
+  role = aws_iam_role.ssm.name
+}
+
+# ---------------------------------------------------------------------------
 # Observation: who actually talks to the origin today. There are no VPC flow
 # logs, so without this the direct callers can only be found in Apache logs.
 # ---------------------------------------------------------------------------

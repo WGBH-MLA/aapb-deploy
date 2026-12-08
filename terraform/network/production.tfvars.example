@@ -26,6 +26,7 @@ clams_client_cidrs        = ["10.0.32.0/24"]
 #   { port = 8983, cidr = "209.6.125.119/32", description = "Solr" },
 # ]
 
-# Cutover switch. Apply with false first, test from a pod, then flip to true.
-# Flip back to false to roll back.
-use_private_link = false
+# Cutover switch. true: CLAMS reaches the origin through PrivateLink (cut over
+# 2026-12-07). false: the private zone returns the origin's public IP, which is
+# the rollback. Never delete the record or the zone; that returns NXDOMAIN.
+use_private_link = true

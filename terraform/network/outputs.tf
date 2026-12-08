@@ -18,6 +18,11 @@ output "private_zone_id" {
   value       = aws_route53_zone.origin.zone_id
 }
 
+output "origin_instance_profile_name" {
+  description = "Instance profile that lets SSM manage the origin. Attach with: aws ec2 associate-iam-instance-profile --instance-id <origin> --iam-instance-profile Name=<this>"
+  value       = aws_iam_instance_profile.ssm.name
+}
+
 output "flow_log_group" {
   description = "CloudWatch Logs group with the origin's flow logs, if enabled"
   value       = try(aws_cloudwatch_log_group.flow[0].name, null)
