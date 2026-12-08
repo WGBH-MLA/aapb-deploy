@@ -1,18 +1,18 @@
 # AAPB Deployment Docs
 
-This is the documentation website generator for aapb-deploy, built with [MkDocs](https://www.mkdocs.org/) and the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
+This is the documentation website generator for aapb-deploy, built with [Zensical](https://zensical.org/)
 
 ## Dev
 
 ```sh
 uv sync
-uv run mkdocs serve
+uv run zensical serve
 ```
 
 ## Build
 
 ```sh
-uv run mkdocs build
+uv run zensical build
 ```
 
 ## Deploy
