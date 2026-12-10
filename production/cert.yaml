@@ -6,6 +6,7 @@ spec:
   secretName: aapb-tls
   dnsNames:
   - americanarchive.org
+  - www.americanarchive.org
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer
