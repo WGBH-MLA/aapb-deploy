@@ -5,17 +5,10 @@ authors = [{ name = 'WGBH-MLA', email = 'ryan_harbert@wgbh.org' }]
 version = '0.1.0'
 readme = 'README.md'
 license = { text = 'MIT' }
-requires-python = '>=3.10,<4.0'
+requires-python = '>=3.11,<4.0'
 
 dependencies = [
-  "mkdocs~=1.6",
-  "mkdocs-material~=9.6",
-  "mike~=2.1",
-  "mkdocstrings[python]~=0.29",
-  "mkdocs-git-revision-date-localized-plugin~=1.4",
-  "mkdocs-jupyter~=0.25",
-  "mkdocs-awesome-nav>=3.1.2",
-  "mkdocs-glightbox>=0.5.1",
+    "zensical>=0.1.6",
 ]
 
 

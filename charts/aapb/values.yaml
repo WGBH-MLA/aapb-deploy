@@ -93,6 +93,7 @@ app-template:
     frontend:
       annotations:
         cert-manager.io/cluster-issuer: letsencrypt-production
+        traefik.ingress.kubernetes.io/router.middlewares: traefik-aapb-waf@kubernetescrd
       hosts:
       - host: '{{ template "aapb.url" . }}'
         paths:
