@@ -9,7 +9,7 @@ app-template:
     # frontend deployment: Remix web application
     frontend:
       containers:
-        main: 
+        main:
           envFrom:
           - configMapRef:
               identifier: frontend
@@ -53,10 +53,10 @@ app-template:
         surge: 5
     json-connector:
       containers:
-        main: 
+        main:
           image:
             repository: docker.elastic.co/integrations/elastic-connectors
-          tag: 9.5.4
+            tag: 9.5.4
       defaultContainerOptionsStrategy: merge
       defaultContainerOptions:
         image:
@@ -108,15 +108,14 @@ app-template:
   persistence:
     dream-json-connector-secrets:
       type: secret
-      name: dream-json-connector-secrets 
-      defaultMode: 0400
+      name: dream-json-connector-secrets
+      defaultMode: 400
       advancedMounts:
         json-connector:
           main:
-            - path: /config/config.yml
-              subPath: config.yml    
-              readOnly: true
-
+          - path: /config/config.yml
+            subPath: config.yml
+            readOnly: true
 
 # Override the name generator for object in the release. default {{ .Release.Name }}
 nameOverride: null
