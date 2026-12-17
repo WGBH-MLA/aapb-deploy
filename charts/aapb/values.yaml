@@ -55,7 +55,8 @@ app-template:
       containers:
         main: 
           image:
-            repository: docker.elastic.co/integrations/elastic-connectors:9.5.4
+            repository: docker.elastic.co/integrations/elastic-connectors
+          tag: 9.5.4
       defaultContainerOptionsStrategy: merge
       defaultContainerOptions:
         image:
