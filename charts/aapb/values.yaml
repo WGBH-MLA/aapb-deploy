@@ -9,7 +9,7 @@ app-template:
     # frontend deployment: Remix web application
     frontend:
       containers:
-        main: 
+        main:
           envFrom:
           - configMapRef:
               identifier: frontend
@@ -35,6 +35,38 @@ app-template:
                 httpGet:
                   path: /health
                   port: 3000
+      defaultContainerOptionsStrategy: merge
+      defaultContainerOptions:
+        image:
+          pullPolicy: Always
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+      replicas: null
+      strategy: RollingUpdate
+      rollingUpdate:
+        unavailable: 0
+        surge: 5
+    pbcore-connector:
+      containers:
+        main:
+          image:
+            repository: docker.elastic.co/integrations/elastic-connectors
+            tag: 9.5.8
+          args: [ "/app/bin/elastic-ingest", "-c", "/config/config.yml" ]
+          env:
+          - name: BUCKET_NAME
+            value: pbcore-json-aapb-dev
+          - name: TARGET_INDEX
+            value: aapb-catalog
+          - name: SCHEDULE
+            value: "*/30 * * * *"
+          - name: PYTHONHTTPSVERIFY
+            value: "0"
       defaultContainerOptionsStrategy: merge
       defaultContainerOptions:
         image:
@@ -83,6 +115,28 @@ app-template:
       - secretName: '{{ template "aapb.name" . }}-tls'
         hosts:
         - '{{ template "aapb.url" . }}'
+  persistence:
+    pbcore-connector-config:
+      type: secret
+      name: pbcore-connector-config
+      defaultMode: 400
+      advancedMounts:
+        pbcore-connector:
+          main:
+          - path: /config
+            readOnly: true
+  defaultExternalSecretStoreRef:
+    name: aws-secrets
+    kind: ClusterSecretStore
+  externalSecrets:
+    connector-config:
+      # enabled: false
+      target:
+        name: pbcore-connector-config
+      data:
+      - secretKey: config.yml
+        remoteRef:
+          key: dev/mla-ingest-connector-config
 
 # Override the name generator for object in the release. default {{ .Release.Name }}
 nameOverride: null
