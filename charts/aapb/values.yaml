@@ -115,7 +115,7 @@ app-template:
         pbcore-connector:
           main:
           - path: /config/config.yml
-            # subPath: config.yml
+            subPath: config.yml
             readOnly: true
   defaultExternalSecretStoreRef:
     name: aws-secrets
