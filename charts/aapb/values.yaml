@@ -51,7 +51,7 @@ app-template:
       rollingUpdate:
         unavailable: 0
         surge: 5
-    json-connector:
+    pbcore-connector:
       containers:
         main:
           image:
@@ -106,15 +106,15 @@ app-template:
         hosts:
         - '{{ template "aapb.url" . }}'
   persistence:
-    dream-json-connector-secrets:
+    pbcore-connector-config:
       type: secret
-      name: dream-json-connector-secrets
+      name: pbcore-connector-config
       defaultMode: 400
       advancedMounts:
-        json-connector:
+        pbcore-connector:
           main:
           - path: /config/config.yml
-            subPath: config.yml
+            # subPath: config.yml
             readOnly: true
   defaultExternalSecretStoreRef:
     name: aws-secrets
