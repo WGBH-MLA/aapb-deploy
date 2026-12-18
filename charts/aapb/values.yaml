@@ -114,8 +114,7 @@ app-template:
       advancedMounts:
         pbcore-connector:
           main:
-          - path: /config/config.yml
-            subPath: config.yml
+          - path: /config
             readOnly: true
   defaultExternalSecretStoreRef:
     name: aws-secrets
