@@ -1,9 +1,15 @@
 # Dependabot configuration
 version: 2
+registries:
+  bjw-s-labs:
+    type: helm-registry
+    url: https://bjw-s-labs.github.io/helm-charts
 updates:
 - package-ecosystem: helm
-  directories: 
+  directories:
   - '**/*'
+  registries:
+  - bjw-s-labs
   schedule:
     interval: weekly
     day: wednesday
