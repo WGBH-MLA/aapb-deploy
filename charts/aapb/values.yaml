@@ -57,6 +57,7 @@ app-template:
           image:
             repository: docker.elastic.co/integrations/elastic-connectors
             tag: 9.5.4
+          args: [ "/app/bin/elastic-ingest", "-c", "/config/config.yml" ]
       defaultContainerOptionsStrategy: merge
       defaultContainerOptions:
         image:
