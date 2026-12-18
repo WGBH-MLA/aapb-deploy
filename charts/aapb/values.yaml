@@ -116,6 +116,18 @@ app-template:
           - path: /config/config.yml
             subPath: config.yml
             readOnly: true
+  defaultExternalSecretStoreRef:
+    name: aws-secrets
+    kind: ClusterSecretStore
+  externalSecrets:
+    connector-config:
+      # enabled: false
+      target:
+        name: pbcore-connector-config
+      data:
+      - secretKey: config.yml
+        remoteRef:
+          key: dev/mla-ingest-connector-config
 
 # Override the name generator for object in the release. default {{ .Release.Name }}
 nameOverride: null
