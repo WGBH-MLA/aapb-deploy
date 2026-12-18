@@ -56,8 +56,17 @@ app-template:
         main:
           image:
             repository: docker.elastic.co/integrations/elastic-connectors
-            tag: 9.5.4
+            tag: 9.5.8
           args: [ "/app/bin/elastic-ingest", "-c", "/config/config.yml" ]
+          env:
+          - name: BUCKET_NAME
+            value: pbcore-json-aapb-dev
+          - name: TARGET_INDEX
+            value: aapb-catalog
+          - name: SCHEDULE
+            value: "*/30 * * * *"
+          - name: PYTHONHTTPSVERIFY
+            value: "0"
       defaultContainerOptionsStrategy: merge
       defaultContainerOptions:
         image:
